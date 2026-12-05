@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>hydn-rgb · 开源项目</title>
+<meta name="description" content="防御性安全工具与公开信息研究流水线：只读、留痕、可复核。">
+<style>
+:root{
+  --bg:#0b0d10; --panel:#12161b; --line:#20262e; --fg:#e6e9ee;
+  --dim:#8b95a3; --accent:#4ea1ff; --ok:#3ddc84; --warn:#ffb020;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);
+  font:15px/1.65 -apple-system,"Segoe UI",system-ui,"PingFang SC","Microsoft YaHei",sans-serif;
+  -webkit-font-smoothing:antialiased}
+.wrap{max-width:960px;margin:0 auto;padding:56px 20px 80px}
+header{margin-bottom:44px}
+h1{font-size:30px;margin:0 0 10px;letter-spacing:-.3px}
+h1 span{color:var(--accent)}
+.lead{color:var(--dim);margin:0;max-width:620px}
+.tags{margin-top:16px;display:flex;gap:8px;flex-wrap:wrap}
+.tag{font-size:12px;padding:3px 9px;border:1px solid var(--line);border-radius:999px;color:var(--dim)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:14px}
+a.card{display:block;background:var(--panel);border:1px solid var(--line);border-radius:12px;
+  padding:18px 18px 16px;text-decoration:none;color:inherit;transition:border-color .15s,transform .15s}
+a.card:hover{border-color:var(--accent);transform:translateY(-2px)}
+.card h2{font-size:16px;margin:0 0 8px;font-family:ui-monospace,Consolas,monospace;color:var(--accent)}
+.card p{margin:0 0 14px;color:var(--dim);font-size:13.5px;min-height:56px}
+.meta{display:flex;gap:12px;font-size:12px;color:#6b7482;font-family:ui-monospace,Consolas,monospace}
+.meta .lang{color:var(--ok)}
+.meta .lang.none{color:#6b7482}
+footer{margin-top:52px;padding-top:20px;border-top:1px solid var(--line);
+  color:#5f6875;font-size:12.5px;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+footer a{color:var(--dim);text-decoration:none}
+footer a:hover{color:var(--accent)}
+@media(max-width:520px){.wrap{padding:36px 16px 60px}h1{font-size:24px}.card p{min-height:auto}}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header>
+  <h1>hydn-rgb <span>·</span> 开源项目</h1>
+  <p class="lead">防御性安全工具与公开信息研究流水线。共同点只有三条：<strong>只读公开数据</strong>、<strong>全程留痕</strong>、<strong>不碰密钥</strong>。</p>
+  <div class="tags">
+    <span class="tag">threat modeling</span>
+    <span class="tag">osint pipeline</span>
+    <span class="tag">opencode plugin</span>
+    <span class="tag">privacy</span>
+  </div>
+</header>
+
+<div class="grid">
+
+  <a class="card" href="https://github.com/hydn-rgb/agent-security-baseline" target="_blank" rel="noopener">
+    <h2>agent-security-baseline</h2>
+    <p>AI Agent 本机安全基线：六个只读模块把「工具清单 / 出站 HTTP 审计 / 涉密离线隔离 / 仓库 remote / 凭据卫生 / 组合告警」变成一条命令可跑的证据链。只审计、不修复、不碰密钥。</p>
+    <div class="meta"><span class="lang">Python</span><span>read-only</span><span>CI 友好</span></div>
+  </a>
+
+  <a class="card" href="https://github.com/hydn-rgb/ai-factory-mvp" target="_blank" rel="noopener">
+    <h2>ai-factory-mvp</h2>
+    <p>离线优先的公开信息研究流水线：信源探针 → 分级证据 → 案例卡 → 回执审计，打包成 4 个可独立装配的小闭环，可 sha 校验、可离线运行。</p>
+    <div class="meta"><span class="lang">Python</span><span>4 modules</span><span>auditable</span></div>
+  </a>
+
+  <a class="card" href="https://github.com/hydn-rgb/xiaohei-opencode-plugin" target="_blank" rel="noopener">
+    <h2>xiaohei-opencode-plugin</h2>
+    <p>攻击者视角的防御性入侵预演插件：用黑客的眼光把方案先「打」一遍，看看哪里先倒。红队手法清单 + 三步法 + 警示风格的预演报告，无攻击代码。</p>
+    <div class="meta"><span class="lang">TypeScript</span><span>opencode v2</span><span>only plans</span></div>
+  </a>
+
+  <a class="card" href="https://github.com/hydn-rgb/xiaohei-breach-cases" target="_blank" rel="noopener">
+    <h2>xiaohei-breach-cases</h2>
+    <p>入侵预演案例集：站在攻击者视角推演「我会怎么打这台机器」，再反过来检查自己有没有防住。全部为脱敏教学样例。</p>
+    <div class="meta"><span class="lang none">Markdown</span><span>cases</span><span>desensitized</span></div>
+  </a>
+
+  <a class="card" href="https://github.com/hydn-rgb/privacy-shield-win" target="_blank" rel="noopener">
+    <h2>privacy-shield-win</h2>
+    <p>Windows 隐私加固轻量工具：能关的关掉，关不掉的加屏障让它发不出去。默认只读，显式命令才改，附两份案例复盘（含失误留痕）。</p>
+    <div class="meta"><span class="lang">Python</span><span>reversible</span><span>zero-dep</span></div>
+  </a>
+
+  <a class="card" href="https://github.com/hydn-rgb/t24-session-classifier" target="_blank" rel="noopener">
+    <h2>t24-session-classifier</h2>
+    <p>像管理邮件一样管理 OpenCode 会话：待处理 / 稍后 / 归档 + 标签 + 置顶 + 状态色，键盘快速切换。只管理分类元数据，不改会话正文。</p>
+    <div class="meta"><span class="lang">TypeScript</span><span>opencode plugin</span><span>tui</span></div>
+  </a>
+
+  <a class="card" href="https://github.com/hydn-rgb/attacker-lens" target="_blank" rel="noopener">
+    <h2>attacker-lens</h2>
+    <p>攻击者视角工具集（进行中）。与 小黑 系列同源：先想清楚别人怎么打，再决定自己补哪里。</p>
+    <div class="meta"><span class="lang none">WIP</span><span>threat modeling</span></div>
+  </a>
+
+</div>
+
+<footer>
+  <span>所有项目：只读公开数据 · 全程留痕 · 可复核</span>
+  <a href="https://github.com/hydn-rgb" target="_blank" rel="noopener">github.com/hydn-rgb →</a>
+</footer>
+
+</div>
+</body>
+</html>
